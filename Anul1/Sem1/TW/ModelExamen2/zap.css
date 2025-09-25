@@ -1,0 +1,88 @@
+#tv {
+    width: 400px;
+    height: 250px;
+
+    background-color: gray;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+#screen {
+    width: 65%;
+    height: 75%;
+
+    background-color: white;
+    padding: 5px;
+
+    display: flex;
+    justify-content: center;
+}
+
+.color {
+    width: 15%;
+    height: 100%;
+}
+
+.c1 {
+    background-color: white;
+}
+
+.c2 {
+    background-color: yellow;
+}
+
+.c3 {
+    background-color: lime;
+}
+
+.c4 {
+    background-color: cyan;
+}
+
+.c5 {
+    background-color: magenta;
+}
+
+.c6 {
+    background-color: red;
+}
+
+.c7 {
+    background-color: blue;
+}
+
+#buttons {
+    width: auto;
+    height: 75%;
+
+    align-self: center;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    align-items: center;
+}
+
+.button {
+    border-radius: 50%;
+
+    background-color: white;
+}
+
+.b1 {
+    width: 40px;
+    height: 40px;
+}
+
+.b2 {
+    width: 30px;
+    height: 30px;
+}
+
+.b3 {
+    width: 20px;
+    height: 20px;
+}

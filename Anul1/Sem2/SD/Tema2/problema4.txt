@@ -1,0 +1,10 @@
+Solutia Problemei:
+
+Algroitumul parcurge lista in mod normal pentru a determina o valuare care NU se
+regaseste printre cele ale liste (spre exemplu maximul + 1). Apoi, se parcurg nodurile
+dupa pointerii de jump si se aduna valoarea la suma, iar inainte de a sari la
+urmatorul se schimba valoarea curenta in acea valoare care nu s ar regasi altfel in lista
+pentru a sti ca acel nod a fost deaj vizitat
+
+Complexitae timp: O(N) -> Se parcurc nodurile listei o singura data la inceput pentru
+                          determinarea maximului si inca o data pentru calcularea sumei

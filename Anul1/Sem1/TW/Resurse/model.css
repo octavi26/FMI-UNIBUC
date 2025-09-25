@@ -1,0 +1,16 @@
+/* Animation ---------------------------------------------------------------- */
+.Model {
+    animation-name: MODEL;
+    animation-duration: 5s;
+    animation-delay: 1s;
+    animation-timing-function: ease;
+    animation-iteration-count: infinite;
+}
+
+@keyframes MODEL {
+    0%   {transform: translate(0em, 0em);}
+    25%  {transform: translate(.7em, -1em);}
+    50%  {transform: translate(-.7em, -1em);}
+    75%  {transform: translate(0em, 0em);}
+    100% {transform: translate(0em, 0em);}
+}

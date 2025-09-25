@@ -1,0 +1,3 @@
+D:/Facultate/Sem2/SD/Tema4/plantatie/cmake-build-debug/CMakeFiles/plantatie.dir
+D:/Facultate/Sem2/SD/Tema4/plantatie/cmake-build-debug/CMakeFiles/edit_cache.dir
+D:/Facultate/Sem2/SD/Tema4/plantatie/cmake-build-debug/CMakeFiles/rebuild_cache.dir

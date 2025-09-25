@@ -1,0 +1,10 @@
+Pop(queue1, queue2):
+    Se extrange din queue1 primul element(de parca ar fi o stiva).
+    Pentru asta avem nevoie sa pastram in permanenta in queue1 structura de stiva.
+    -> O(1) -> doar extragem queue1.front().
+
+Push(queue1, queue2, X):
+    Trebuie pus X in fata primului element din coada pentru a pastra structura unei stive.
+    Pentru asta il punem ca prim element in queue2, iar apoi mutam restul elementelori din queue1 in spatele lui X in queue2.
+    Acum putem muta toate elementele din queue2 inapoi in queue1 sau putem memora faptul ca stiva se afla in queue2 din acest moment si operatiile isi inverseaza logica
+    -> O(n) -> mutarea tuturor elementelor din queue1 in queue2

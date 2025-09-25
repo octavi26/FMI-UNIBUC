@@ -1,0 +1,166 @@
+Partea 1 Nr2
+    ex1
+    9
+    4 9
+    4 9 10
+    2 4 10 9
+    4 9 10
+    4 9 10 17
+    3 4 10 17 9
+    3 4 10 17 9 19
+    3 4 10 17 9 13 26
+    4 9 10 17 26 19
+    9 17 10 19 26
+    
+    ex2
+    3 8
+    1 6 3 8
+    1 6 3 8 10 14
+    1 4 3 8 10 14
+    3 4 7 8 10 14
+    3 4 7 9 10 14
+
+    ex3
+    In general c) dar si celelalte variante pot fi corecte in functie de caz
+
+Partea 2 Nr 1
+    ex 1 c) f)
+    ex 2 a) b) c) d)
+    ex 3 AVL, Red Black Tree, Hash
+    ex 4 c) d) e) f) g) h)
+    ex 5 Counting Sort
+    ex 6 c) e)
+    ex 7 O(n)
+    ex 8 a) b)
+    ex 9 40
+    ex 10 c)
+    ex 11 b) d)
+    ex 12 a) d) e)
+
+Partea 2 Nr 2
+    ex 1 c) f)
+    ex 2 O(n)
+    ex 3 AVL, B-arbori, Hash
+    ex 4 f)
+    ex 5 b)
+    ex 6 e)
+    ex 7 O(n)
+    ex 8 a) b) e)
+    ex 9 d)
+    ex 10 e)
+    ex 11 a) b)
+    ex 12 a) d) e) f)
+
+Partea 3 Nr 1
+    ex 1
+    Nu stiu ce e acela treap :/
+
+    ex 2
+    1 2 3 4 5 6 7  8
+    4 1 8 2 5 9 13 10
+    RMQ[i][j] = minumul din intervalul [i, i + 2^j)
+    RMQ[i][j] = min(RMQ[i][j - 1], RMQ[i + 2^(j-1)][j-1])
+    i/j  0  1  2  3 
+     1   4  1  1  1
+     2   1  1  1
+     3   8  2  2
+     4   2  2  2
+     5   5  5  5
+     6   9  9
+     7   13 10
+     8   10
+
+    ex 3
+    Nu stiu ce e acela trie :/
+
+    ex 4
+    20 17 16 12 13 14 15 11 7 5 6
+
+    ex 5
+    Nu stiu cum functioneaza skip list :/
+
+Partea 3 Nr 2
+    ex 1
+    Nu stiu ce e acela treap :/
+
+    ex 2
+    1 2 3 4 5 6 7  8
+    7 3 9 1 4 6 10 2
+    RMQ[i][j] = minumul din intervalul [i, i + 2^j)
+    RMQ[i][j] = min(RMQ[i][j - 1], RMQ[i + 2^(j-1)][j-1])
+    i/j  0  1  2  3 
+     1   7  3  1  1
+     2   3  3  1
+     3   9  1  1
+     4   1  1  1
+     5   4  4  2
+     6   6  6
+     7   10 2
+     8   2  
+
+    ex 3
+    Nu stiu ce e acela trie :/
+
+    ex 4
+    1 7 2 8 12 4 3 9 10 13 14 5 6
+    
+    ex 5
+    Nu stiu cum functioneaza skip list :/
+
+Partea 4 nr 1
+    ex 1 2^k
+    ex 2 1
+    ex 3 min(log(m), log(n))
+    ex 4 Da, pt ca elementul maxim se poate afla doar in frunze.
+    ex 5 Da, printr un DFS si tinem minte pt fiecare nod minimul si maximul subarborelui sau pt a compara mai sus in arbore
+
+Parea 4 nr 2
+    ex 1 2^(k+1) - 1
+    ex 2 1
+    ex 3 min(log(m), log(n))
+    ex 4 Da, pt ca elementul minim se poate afla doar in frunze.
+    ex 5 Nu pt ca nu conteaza nicaieri ordinea fiilor unui nod, conteaza doar sa fie mai mici decat tatal lor
+
+Partea 5
+    ex 1
+    Ca problema schi de pe infoarena.
+    Construiesc un Aint pt sume si fac o initializare punand 0 peste tot
+    parcurg vectorul dat de la dr la st si luam elementele v[i]
+    Calculam raspunsul prin sol[i] = v[i] + query(0, v[i] + 1)
+    Dupa asta, fac update(sol[i], 1).
+    Practic, Aint-ul meutine minte pe ultimul nivei, 1 daca am pus deja valorea mea in solutie si 0 daca nu.
+    Astfel, stiu cate elemente ar mai exista de pus pentru fiecare valoare.
+    Spre exemplu, daca am un numar care are in stanga lui 3 valori mai mici ca elemente
+    dar valorile 1 si 2 au fost deja folosite, eu va trebui sa pun numarul 6(=2+(3+1))
+    pentru ca 1 si 2 fiind in dreapta, raman in stanga 3, 4, 5, cele 3 valori mai mici.
+
+    ex 2
+    Folosesc un Aint si pt fiecare nod tin minte 3 lucruri:
+        bool corect;  //Daca intervalul respectiv este corec parantezat
+        int i;        //Nr de paranteze inchise fara pereche
+        int d;        //Nr de paranteze deschise fara pereche
+    Astfel, atat in update cat si in query, pt a face merge intre 2 intervale lipite, unul st si unul dr avem 3 cazuri:
+        -Daca ambele sunt corect parantezate, atunci si intervalul merguit este corect
+        -Daca unul este corect si celalalt nu, atunci intervalul mare nu este corect
+        -Daca ambele sunt incorect, atunci este posibil sa se completeze unul pe celalalt daca nodST.d == nodDR.i && nodST.i == 0 && nodDR.d == 0
+    In orice caz, avem dupa: merge.d = max(0, nodST.d - nodDR.i), merge.i = max(0, nodDR.i - nodST.d)
+
+    ex 3
+    Putem tine kinte pentru fiecare element intr un vector auxiliar toate elementel parcurse pana acum si sa verificam printre element
+    Aceasta abordare ar duce la un algoritm in O(n^2)
+    Observam asadar ca odata pus un element intr un vector auxiliar, este redundanta adaugarea oricarui numar care ar veni dupa el si ar fi mai mare ca el
+    Acest lucru este valabil deoarece daca al 2 lea numar este valid pentru A[i], atunci si primul este dar clar primul are j-ul mai mic.
+    Deci punem in vectorul auxiliar elemente doar daca ultimul element puseste mai mare decat acesta 
+    Observam ca vectorul auxiliar este in acest caz sortat descrescator deci putem cauta binar primul element mai mic decat A[i].
+    Aceasta solutie are o complexitate O(n*log(n))
+
+    ex 4
+    Voi parcurge vectorul si voi fixa j, indicele din mijloc.
+    Mai departe ma intereseaza sa stiu cate elemente din stanga sunt mai mici ca A[j] si cate din dreapta sunt mai mari ca A[j]
+    Tinand cont ca elementele sunt intre 1 si N ca valori, pot folosi un vector de frecventa sa stiu la fiecare pas cate elemente am de fiecare tip.
+    Folosesc un Aint pt a calcula suma pe fiecare interval in acest vector de frecventa.
+    Parcurg deci vectorul A de la st la dr si fac query(1, A[j]-1) pt a sti cate elemente cu valori mai mici de A[j] am pana acum in vectorul A.
+    Apoi dau update(A[j], 1), adaugand 1 la frecventa lui A[j].
+    In acest fel stiu la fiecare pas cate elemente mai mici decat A[j] in intervalul [1,j)
+    Fac acelasi lucru si la dreapta cu un alt Aint si inmultesc raspunsurile pt a sti cate triplete am cu acest j fixat.
+    Precalculand tot ce e nevoie, ajung la complexitatea O(n*log(n))

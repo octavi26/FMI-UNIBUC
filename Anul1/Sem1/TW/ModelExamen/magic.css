@@ -1,0 +1,40 @@
+#body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-top: 250px;
+}
+
+#ball {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 35px;
+    font-size: 20px;
+}
+
+#exterior {
+    background-color: black;
+    border-radius: 50%;
+    width: 500px;
+    height: 500px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#interior {
+    background-color: white;
+    border-radius: 50%;
+    color: black;
+    font-size: 10em;
+    font-family: "Arial";
+    width: 250px;
+    height: 250px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}

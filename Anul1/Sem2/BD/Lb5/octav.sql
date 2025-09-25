@@ -1,0 +1,4 @@
+-- LABORATOR 4 -- SAPTAMANA 6
+
+CREATE TABLE EMP_ora AS SELECT * FROM employees; 
+CREATE TABLE DEP_ora AS SELECT * FROM departments; 

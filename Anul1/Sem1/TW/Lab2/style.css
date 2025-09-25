@@ -1,0 +1,71 @@
+body{
+	background-color: black;
+}
+
+header, main, footer{
+	background-color: lightgray;
+	
+	font-family: "OCR A";
+}
+
+nav a{
+	border: 1em, solid, gray;
+	margin: 1em;
+	
+	background-color: gray;
+	color: white;
+}
+
+header{
+	border: 1em, solid darkgray;
+	padding: 0em 1em 2em 1em;
+}
+
+header h1{
+	text-transform: uppercase;
+	text-indent: 0.5em;
+	letter-spacing: 0.5em;
+	font-size: 45px;
+}
+
+main{
+	border: 1cm, ridge, gray;
+	padding: 1em;
+}
+
+h2, h3{
+	text-shadow: 4px 4px 2px gray;
+	text-indent: 0.5cm;
+}
+
+main a{
+	color: gray; 	
+}
+
+main iframe, main img{
+	border: 3mm, ridge, darkgray;
+}
+
+ol, ul{
+	font-weight: bold;
+}
+
+figure#game{
+	margin: 0cm;
+	text-align: center;
+}
+
+figure#game iframe{
+	text-align: center;
+}
+
+footer{
+	border: 5mm, dotted, lightgray;
+	margin: 0.5cm;
+	padding: 0.5cm;
+	background-color: black;
+}
+
+footer > a{
+	color: white;
+}

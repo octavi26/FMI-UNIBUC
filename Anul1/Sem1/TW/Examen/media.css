@@ -1,0 +1,13 @@
+@media screen and (min-width: 333px) and (max-width: 622px) {
+    .container {
+        display: block;
+    }
+
+    .square {
+        width: 100%;
+    }
+
+    .circle {
+        transform: scaleX(50%);
+    }
+}

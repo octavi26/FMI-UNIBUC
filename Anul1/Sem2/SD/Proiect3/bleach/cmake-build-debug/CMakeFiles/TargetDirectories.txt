@@ -1,0 +1,3 @@
+D:/Facultate/Sem2/SD/Tema4/bleach/cmake-build-debug/CMakeFiles/bleach.dir
+D:/Facultate/Sem2/SD/Tema4/bleach/cmake-build-debug/CMakeFiles/edit_cache.dir
+D:/Facultate/Sem2/SD/Tema4/bleach/cmake-build-debug/CMakeFiles/rebuild_cache.dir

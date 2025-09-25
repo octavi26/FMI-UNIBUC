@@ -1,0 +1,5 @@
+Parcurgem lista pentru a determina maximul si ssalvam intr o variabila acest maxim + 1.
+Practic, avem o valoare care stim ca nu exista initial in lista.
+Parcurgem lista de la inceput pana la final si setam valoarea din fiecare nod vizitat cu valoarea determinata la pasul anteriror.
+Cand gasim prin aceasta parcurgere acea valoare stim ca am mai trecut prin acel nod si am setat-o pentru ca ea nu se afla la inceput in lista.
+Deci daca prin parcurgere gasim acea valoare, exista cicle, daca nu, nu exista ciclu.

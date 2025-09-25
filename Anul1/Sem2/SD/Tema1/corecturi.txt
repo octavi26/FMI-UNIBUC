@@ -1,0 +1,25 @@
+S - 1:
+2 b                                                  0.4p
+5 a                                                  0.4p
+
+S - 2:
+1.
+a:  11100                                            0.6p
+b: 11111, 99999                                      0.6p
+
+3.                                                   0.6p?
+for(i=0;i<9;i++)
+    for(j=0;j<9;j++)
+        if(j < i && i + j > 9) a[i][j] = '<';
+        else a[i][j] = '>';
+
+S - 3:
+1.                                                   1.0p    
+int suma(int a, int b){
+    int s = 0;
+    for( int d=1; d<=a && d<=b; d++ )
+        if( a%d==0 && b%d==0 ) s += d;
+    return s;
+}
+
+Nota estimata: 6.50

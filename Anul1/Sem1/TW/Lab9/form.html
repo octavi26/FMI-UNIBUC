@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+   <head>
+      <title>Formular pentru intrarea în Sistemul Solar</title>
+      <meta charset="utf-8">
+      <link rel="stylesheet" href="style.css" type="text/css">
+      <script type="text/javascript" src="form.js"></script>
+   </head>
+   <body>
+     <h3>FORMULAR PENTRU INTRAREA ÎN SISTEMUL SOLAR</h3>
+      
+     <div id="container"> 
+       <form>
+        <fieldset>
+          <legend>Date personale</legend>
+          <p>
+            <label for="nume">Nume complet:</label>
+            <input type="text" name="nume" id="user_nume" minlength="3" maxlength="30">
+          </p>
+          
+          <p>
+            <label for="nume">ID unic:</label>
+            <input type="number" name="id" id="user_id" pattern="[0-9]{8-20}">
+          </p>
+          
+          <form>
+            Rasa: 
+            <select id="sel">
+              <option selected> --Please choose an option-- </option>
+              <option> Pamantean </option>
+              <option> Martian </option>
+              <option> Necunoscut </option>
+            </select>
+          </form>
+
+          <p>
+            <label for="data">Data nasterii:</label>
+            <input type="date" name="data" id="user_data">
+          </p>
+
+          <p>
+            <label for="cs">Credit social:</label>
+            <input type="range" name="cs" id="user_cs" min="0" max="2000" step="500" list="markers">
+          </p>
+
+          <p>
+            <label for="image">Fotografie:</label>
+            <input type="file" name="image" id="user_image" accept="image/*">
+          </p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Contact</legend>
+          <p>
+            <label for="galaxy">Galaxie Provenienta:</label>
+            <input type="text" name="galaxy" id="user_galaxy">
+          </p>
+
+          <p>
+            <label for="planet">Planeta Provenienta:</label>
+            <input type="text" name="planet" id="user_planet">
+          </p>
+
+          <p>
+            Adresa: 
+            <textarea name="address" rows="7" cols="36" wrap="hard" resize="none"></textarea>
+          </p>
+
+          <p>
+            <label for="email">Email:</label>
+            <input type="email" name="email" id="user_email">
+          </p>
+
+          <p>
+            <label for="tel">Telefon:</label>
+            <input type="text" name="tel" id="user_tel">
+            <p style="font-size: 70%;">(Format Intergalactic)</p>
+          </p>
+
+          <p>
+            <label for="url">Web URL:</label>
+            <input type="url" name="url" id="user_url">
+          </p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Semnalmente fizice</legend>
+          <p>
+            <label for="height">Inaltime (10-300cm):</label>
+            <input type="number" name="height" id="user_height" min="10" max="300" step="0.01">
+          </p>
+
+          <p>
+            <label for="mass">Greutate (1-500kg):</label>
+            <input type="number" name="mass" id="user_mass" min="1" max="500" step="0.5">
+          </p>
+
+          <p>
+            <label for="members">Nr. Membre:</label>
+            <input type="number" name="members" id="user_members" step="1">
+          </p>
+
+          <p>
+            <label for="eyes">Nr. ochi:</label>
+            <input type="number" name="eyes" id="user_eyes" step="1">
+          </p>
+
+          <p>
+            <label for="color">Color:</label>
+            <input type="color" name="color" id="user_color" step="1">
+          </p>
+        </fieldset>
+        <fieldset>
+          <legend>Vizita</legend>
+          <p>
+            <label for="visitData">Data sosire:</label>
+            <input type="data" name="visitData" id="user_visitData">
+          </p>
+
+          <p>
+            <label for="time">Timp estimat sosire:</label>
+            <input type="time" name="time" id="user_time">
+          </p>
+
+          <p>
+            Sedere: 
+            <input type="radio" name="sedre" id="sedere_1" value="temporar">
+            <label for="sedre_1">Temorara</label>
+            <input type="radio" name="sedre" id="sedere_2" value="permanent">
+            <label for="sedere_2">Permanenta</label>
+          </p>
+
+          <p>
+            Scopul Vizitei:
+            <ul class="no-bullets">
+              <li>
+                <input type="checkbox" id="cb_1" name="cb_1" >
+                <label for="cb_1">Afaceri</label>
+              </li>
+
+              <li>
+                <input type="checkbox" id="cb_2" name="cb_2" >
+                <label for="cb_2">Truism</label>
+              </li>
+
+              <li>
+                <input type="checkbox" id="cb_3" name="cb_3" >
+                <label for="cb_3">Social (familie & prieteni)</label>
+              </li>
+
+              <li>
+                <input type="checkbox" id="cb_4" name="cb_4" checked="">
+                <label for="cb_4">Invazie</label>
+              </li>
+
+              <li>
+                <input type="checkbox" id="cb_5" name="cb_5" >
+                <label for="cb_5">Altul</label>
+              </li>
+            </ul>
+          </p>
+
+          <p>
+            Comentarii: 
+          </p>
+          <p>
+            <textarea name="address" rows="7" cols="36" wrap="hard" resize="none"></textarea>
+          </p>
+        </fieldset>
+       </form>
+       <button tupe="submit">Trimite Cerere</button>
+     </div>
+   </body>
+</html>

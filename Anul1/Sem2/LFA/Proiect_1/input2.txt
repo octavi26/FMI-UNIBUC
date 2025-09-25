@@ -1,0 +1,17 @@
+Sigma:
+a
+b
+End
+States:
+q0, S
+q1
+q2, F
+End
+Transitions:
+q0, a, q0
+q0, b, q0
+q0, a, q1
+q1, a, q2
+q2, a, q2
+q2, b, q2
+End
