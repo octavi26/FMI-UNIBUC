@@ -43,5 +43,47 @@ app.MapControllerRoute(
         pattern: "{controller=Home}/{action=Index}/{id?}")
     .WithStaticAssets();
 
+// Metode StudentsController
+
+// INDEX
+app.MapControllerRoute(
+        name: "StudentsIndex",
+        pattern: "/{controler=Students}/{action=Index}")
+    .WithStaticAssets();
+
+app.MapControllerRoute(
+        name: "StudentsAll",
+        pattern: "/students/all",
+        defaults: new { controller = "Students", action = "Index" } )
+    .WithStaticAssets();
+
+// SHOW
+app.MapControllerRoute(
+        name: "StudentsShow",
+        pattern: "/students/{id}",
+        defaults: new { controller = "Students", action = "Show" } )
+    .WithStaticAssets();
+
+// CREATE
+app.MapControllerRoute(
+        name: "StudentsCreate",
+        pattern: "/students/new",
+        defaults: new { controller = "Students", action = "Create" } )
+    .WithStaticAssets();
+
+// EDIT
+app.MapControllerRoute(
+        name: "StudentsEdit",
+        pattern: "/students/{id}",
+        defaults: new { controller = "Students", action = "Edit" } )
+    .WithStaticAssets();
+
+// DELETE
+app.MapControllerRoute(
+        name: "StudentsDelete",
+        pattern: "/students/{id}",
+        defaults: new { controller = "Students", action = "Delete" } )
+    .WithStaticAssets();
+
 
 app.Run();
