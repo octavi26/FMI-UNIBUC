@@ -51,7 +51,7 @@ app.MapControllerRoute(
         pattern: "/{controler=Students}/{action=Index}")
     .WithStaticAssets();
 
-app.MapControllerRoute(
+app.MapControllerRoute( 
         name: "StudentsAll",
         pattern: "/students/all",
         defaults: new { controller = "Students", action = "Index" } )
