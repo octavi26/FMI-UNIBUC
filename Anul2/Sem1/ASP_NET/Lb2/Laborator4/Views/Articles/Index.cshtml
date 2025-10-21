@@ -1,0 +1,27 @@
+﻿@{
+    ViewBag.PageName = "Index";
+}
+
+
+<h2>@ViewBag.PageName</h2>
+<hr />
+
+
+<ul>
+    @foreach (var article in ViewBag.Articles)
+    {
+        <li>
+            <h3>@article.Title</h3>
+            <p>@article.Content</p>
+            <small>@article.Date</small>
+            <br />
+            <a class="btn btn-success" href="/Articles/Show/@article.Id">Afisare articol</a> |
+            <a class="btn btn-info" href="/Articles/Edit/@article.Id">Editeaza</a>
+            <br />
+        </li>
+    }
+</ul>
+
+
+<br />
+<a class="btn btn-success" href="/Articles/New">Adauga articol</a>

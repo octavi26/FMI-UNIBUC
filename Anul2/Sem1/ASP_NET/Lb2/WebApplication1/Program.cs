@@ -85,5 +85,7 @@ app.MapControllerRoute(
         defaults: new { controller = "Students", action = "Delete" } )
     .WithStaticAssets();
 
+app.MapControllerRoute(
+    )
 
 app.Run();
