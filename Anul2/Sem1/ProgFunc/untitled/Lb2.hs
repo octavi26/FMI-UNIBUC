@@ -24,7 +24,6 @@ fizzbuzz n
     | n `mod` 3 == 0     = "Fizz"
     | n `mod` 5 == 0     = "Buzz"
     | otherwise          = ""
-
 tribonaci :: Integer -> Integer
 tribonaci 1 = 1
 tribonaci 2 = 1

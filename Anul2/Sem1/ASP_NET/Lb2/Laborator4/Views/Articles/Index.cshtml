@@ -13,12 +13,13 @@
         <li>
             <h3>@article.Title</h3>
             <p>@article.Content</p>
-            <small>@article.Date</small>
-            <br />
-            <a class="btn btn-success" href="/Articles/Show/@article.Id">Afisare articol</a> |
-            <a class="btn btn-info" href="/Articles/Edit/@article.Id">Editeaza</a>
-            <br />
+            <p><small>@article.Date</small></p>
+            <p>
+                <a class="btn btn-success" href="/Articles/Show/@article.Id">Afisare articol</a> |
+                <a class="btn btn-info" href="/Articles/Edit/@article.Id">Editeaza</a>
+            </p>
         </li>
+        <hr />
     }
 </ul>
 
