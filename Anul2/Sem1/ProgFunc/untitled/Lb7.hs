@@ -93,6 +93,16 @@ isBalanced (BNode treeLeft _ _ treeRight) = (isBalanced treeLeft) &&
                                             (isBalanced treeRight) &&
                                             ((abs (nrNoduri treeLeft) - (nrNoduri treeRight)) <= 1)
 
-balance :: IntSearchTree value -> IntSearchTree value
-balance = undefined
+removeElement :: Eq a => a -> [a] -> [a]
+removeElement x [] = []
+removeElement x (h:t)
+  | x == h    = t
+  | otherwise = h : removeElement x t
+
+permutari :: Eq a => [a] -> [[a]]
+permutari [] = [[]]
+permutari list = [ x:perm' | x <- list, perm' <- permutari (removeElement x list) ]
+
+balance :: Eq value => IntSearchTree value -> IntSearchTree value
+balance tree = fromList ([list | list <- (permutari (toList tree)), isBalanced . fromList $ list]!!0)
 

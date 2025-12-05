@@ -1,0 +1,16 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ArticlesApp", "ArticlesApp.csproj", "{22016E4F-22BA-4E11-9AFA-A898FE007773}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{22016E4F-22BA-4E11-9AFA-A898FE007773}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{22016E4F-22BA-4E11-9AFA-A898FE007773}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{22016E4F-22BA-4E11-9AFA-A898FE007773}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{22016E4F-22BA-4E11-9AFA-A898FE007773}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
