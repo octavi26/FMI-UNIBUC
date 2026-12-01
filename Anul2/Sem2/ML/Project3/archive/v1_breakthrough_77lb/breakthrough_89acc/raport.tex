@@ -1,0 +1,88 @@
+\documentclass[12pt, a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath, amssymb}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{setspace}
+\setstretch{1.15}
+
+\begin{document}
+
+% ==========================================
+% STRICT HEADER
+% ==========================================
+\begin{center}
+    \vspace*{1cm}
+    \Large \textbf{Model Architecture and Post-Mortem Report}\\
+    \vspace{0.3cm}
+    \normalsize Object Detection in Noisy Radio Signals (V1 Prototype)\\
+    \vspace{0.8cm}
+    \textbf{Name:} Octavian \\
+    \textbf{Group:} \_\_\_ \\
+    \vspace{0.5cm}
+    \textit{\today}
+\end{center}
+
+\vspace{1cm}
+
+% ==========================================
+% SECTION 1: INTRODUCTION & OVERVIEW
+% ==========================================
+\section{Introduction and Methodological Overview}
+
+This report details the architectural design and post-mortem analysis of the ``V1 Breakthrough'' prototype. This model marks an essential evolutionary step in tackling the challenge of counting objects in heavily distorted, $128 \times 55$ radio signal spectrograms. While this iteration ultimately suffered from severe generalization issues—scoring $89\%$ on local validation but degrading to $77\%$ on the unseen Kaggle Leaderboard—it established the fundamental multi-task framework that powered later, successful iterations.
+
+The primary motivation behind the V1 architecture was to challenge the standard 2D image classification paradigm. Recognizing that the signals are essentially vertical pulses occurring over time, the hypothesis was that flattening the vertical dimension and processing the data as a 1D temporal sequence would yield better counting results. To achieve this, the model was designed as a ``Dense Hybrid,'' consisting of a 2D Convolutional stem that learnably collapsed into a 1D Dense Convolutional network. Furthermore, this iteration introduced a Dual-Head optimization strategy, simultaneously training a continuous regression head alongside a pure categorical classification head.
+
+% ==========================================
+% SECTION 2: SIGNAL EXTRACTION & REPRESENTATION
+% ==========================================
+\section{From Raw Signal to Sequential Features}
+
+The feature extraction pipeline in V1 was heavily reliant on standard 2D spatial techniques before transitioning to a sequence. The raw, noisy signals were initially passed through a 2D Convolutional stem employing large $(7,3)$ kernels. The intention behind these wide kernels was to apply heavy spatial smoothing to the static before further processing. 
+
+The most critical transition occurred after the stem: a Learnable Vertical Attention mechanism. Instead of applying standard Global Average Pooling, a linear layer combined with a Sigmoid activation was used to compute attention weights across the height dimension ($27$ pixels post-pooling). The 2D feature map was then multiplied by these attention weights and collapsed via `torch.mean` along the vertical axis. This effectively transformed the $2D$ image representation into a 1D sequence representing the signal strength across time, isolating the temporal position of the vertical pulses.
+
+However, the data representation was compromised by a critical flaw in the pre-processing augmentation pipeline. The dataset loader utilized `np.roll(image, shift, axis=0)`. Because `axis=0` corresponds to the vertical (height) dimension of the image, the augmentation was merely shifting the vertical pulses up and down, wrapping them around the edges. This failed to simulate the real-world temporal jitter of signals (which occurs along `axis=1`, the width), leading the model to memorize specific wrapped noise artifacts rather than learning robust temporal invariances.
+
+% ==========================================
+% SECTION 3: THE COUNTING MECHANISM & OPTIMIZATION
+% ==========================================
+\section{The Counting Mechanism and Optimization Strategy}
+
+Once the signal was collapsed into a 1D sequence, the actual ``counting'' mechanism was driven by a series of `Dense1DBlock` modules. Inspired by DenseNet architectures, these blocks utilized 1D Convolutions with feature concatenation, allowing the network to build deep, local feature hierarchies across the time dimension without vanishing gradients. 
+
+The optimization was handled by a Dual-Objective loss function. Unlike later ordinal formulations, V1 utilized a pure Categorical head alongside a Regression head:
+
+\begin{equation}
+    \mathcal{L} = \text{CrossEntropy}(\hat{y}_{cls}, y) + 0.5 \cdot \text{Huber}(\hat{y}_{reg}, y_{reg})
+\end{equation}
+
+The network was trained using the AdamW optimizer with a learning rate of $0.0008$, combined with Mixup data augmentation ($\alpha=0.2$) and a Cosine Annealing learning rate schedule. To stabilize the final weights, Stochastic Weight Averaging (SWA) was introduced at the 75\% mark of the 100-epoch training cycle. Furthermore, during inference, a 5-fold Test-Time Augmentation (TTA) was employed by averaging the predictions of five horizontally shifted variations of the test images.
+
+% ==========================================
+% SECTION 4: VALIDATION STABILITY & ERROR ANALYSIS
+% ==========================================
+\section{Validation Stability and Error Analysis}
+
+The V1 model exhibited seemingly phenomenal stability during its 5-Fold Cross-Validation, reliably achieving an $89.03\%$ Mean CV accuracy. However, this metric was a false positive, masking a severe case of overfitting caused by architectural and logical misalignments. The collapse in performance upon submission to the Kaggle leaderboard ($77\%$) can be traced to two primary failure points:
+
+First, as previously noted, the vertical augmentation bug caused massive data leakage. The model learned to utilize the wrapped static artifacts artificially introduced during training to artificially inflate its local validation score, a crutch that did not exist in the pristine public test set.
+
+Second, the reliance on purely local 1D convolutions for the counting mechanism lacked the global memory required for sequence tallying. A `Conv1d` layer can identify the shape of a pulse locally, but it lacks the recurrent memory (such as that found in an RNN or GRU) to sequentially track and accumulate those identified pulses across the entire width of the spectrogram.
+
+Furthermore, the utilization of standard `CrossEntropyLoss` severely penalized the model on unseen data. CrossEntropy treats numerical counts as entirely independent categories, meaning the network was penalized equally for predicting ``4'' when the answer was ``5'' as it was for predicting ``1'' when the answer was ``5''. It failed to leverage the inherent ordinal distance between the counts, leading to brittle decision boundaries.
+
+Despite these flaws, the V1 iteration was a critical stepping stone. Its $77\%$ accuracy meant it was highly confident on simple cases (clear 1s and 5s). The predictions from this model were subsequently utilized as high-quality pseudo-labels for the Semi-Supervised training phase of the vastly superior, sequence-aware V8 architecture.
+
+% ==========================================
+% SECTION 5: IMPLEMENTATION COMPLIANCE
+% ==========================================
+\section{Implementation Compliance}
+
+The entire machine learning pipeline was implemented strictly in compliance with competition regulations. The architecture, data loaders, and training loops rely exclusively on permitted Python libraries, specifically PyTorch, NumPy, Pandas, OpenCV, and scikit-learn. No pre-trained weights from external sources were loaded into any part of the network, nor were any external datasets utilized. Every parameter was initialized randomly and learned entirely from scratch.
+
+\end{document}
