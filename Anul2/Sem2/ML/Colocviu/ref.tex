@@ -1,0 +1,86 @@
+\documentclass[11pt, a4paper]{article}
+
+% --- Packages ---
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+\geometry{a4paper, margin=1in}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\begin{document}
+
+\begin{center}
+    \Large\textbf{Scientific Activity Report} \\
+    \textbf{Faculty:} Mathematics and Computer Science (FMI), UNIBUC \\[1cm]
+\end{center}
+\vspace{0.5cm}
+\hrule
+\vspace{0.5cm}
+
+\section{Overview}
+The aim of the project is to explore the use of ML models in the mitigation process against Application Layer DDoS attacks. Through training an RL Agent that will not use binary actions (Allow/Block), but will essentially dial up and down a punishment score in 5 levels and will use a Multi-Objective Reword Function, which highly depends on the system's health, there is hope of having a more meticulous and precise controller than other deterministic approaches like a Token Bucket Algorithm.
+
+\section{Research Methodology}
+I began this project with an extensive literature review, analyzing several other papers on the subject to map ideas about how Reinforcement Learning can be used in network security. While my final architecture draws significant inspiration from the Direct-Control paradigms of Simpson et al. and the survival-oriented reward scaling described by Feng et al. there are multiple elements that have been gathered from other papers. The research phase involved studying approaches for flow-based mitigation, eventually leading to a hybrid model that can respond to network pressure without sacrificing surgical precision.
+
+\section{The Mitigation Pipeline}
+My initial implementation utilized the CIC-DDoS2019 dataset, which initially yielded near-perfect mitigation rates, which was suspicious. After looking further into the agent's behavior, it was clear the problem came from a significant "identity fallacy". The dataset was heavily biased, with nearly all malicious traffic originating from a single IP address (172.16.0.5). The agent was essentially memorizing this address rather than learning the physics of traffic flows. With this in mind, I decided to scrap the first tries and move to the SDN-DDoS dataset (which i have found being used in other projects of this nature). This environment proved to be far more diverse and realistic, forcing the agent to rely on behavioral patterns across multiple sources and destinations. This course correction was a pivotal moment in ensuring the scientific integrity and generalization of the research.
+
+\section{The Mathematical Model}
+The core contribution of this work is a pressure-sensitive reward model that governs a five-level mitigation dial. Each level $L$ (from 0 to 4) corresponds to a specific filter of packets, simulated through a drop probability $P_L$ in the sequence [0.0, 0.1, 0.3, 0.7, 1.0]. The reward function $R$ is engineered to balance three conflicting objectives: protecting the server, providing system-wide relief, and minimizing collateral damage to legitimate users. The total reward for an action is defined as:
+\begin{equation}a
+    R_{total} = (P_L \cdot W_{relief} \cdot F_{p}) - ((1 - P_L) \cdot W_{damage}) - (P_L \cdot W_{collateral} \cdot F_{p}^{-1}) - (L \cdot W_{cost}) - P_{esc}
+\end{equation}
+To make the controller responsive to network health, I implemented a scaling factor $F_p$ that depends on the aggregate system pressure $P$:
+\begin{equation}
+    F_p = \begin{cases} 
+      1.0 & \text{if } P \leq \alpha \\
+      (P/\alpha)^g & \text{if } P > \alpha 
+   \end{cases}
+\end{equation}
+In this model, I have set the pressure threshold $\alpha = 10.0$ and the hazard index $g = 2.0$. The weights are tuned to incentivize "Guarded Escalation": system relief ($W_{relief} = 200$), server damage ($W_{damage} = 100$), collateral damage ($W_{collateral} = 300$), action cost ($W_{cost} = 2.0$), and a specific escalation penalty ($P_{esc} = 5.0$) to prevent erratic dial changes. This mathematical framework ensures that the agent becomes more aggressive only when the network reaches a critical saturation point.
+
+\section{Feature Engineering and State Management}
+To provide the agent with a robust view of the network, coming from the papers mentioned, I designed a feature vector that focuses on flow behavioral statistics. Each observation consists of seven key features: PktCount, ByteCount, PktPerFlow, BytePerFlow, PktRate, TotKbps, and a global SystemPressure metric. All features are log-scaled to handle the extreme variance inherent in DDoS traffic. Furthermore, I implemented a state aging mechanism to handle the high-speed memory constraints of an SDN controller. The system tracks active source IPs and effectively "forgets" any flow that has not been seen for more than 30 seconds, maintaining a lean state representation that supports over 5,000 concurrent IPs.
+
+\section{Empirical Results}
+The performance of the Guarded Agent was validated through chronological testing against a realistic traffic stream. As shown in the throughput timeline in Figure 1, the agent successfully maintains a "Clean Pipe" by surgically removing malicious volume while preserving service for legitimate egress traffic.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Visualisation/4_Throughput_Timeline.png}
+    \caption{Throughput Analysis}
+\end{figure}
+
+This adaptive behavior is further confirmed by the policy shift heatmap. During periods of low network load, the agent remains at Level 0, prioritizing the avoidance of false positives. However, as system pressure increases, the reward math shifts the optimal policy toward higher dial levels for suspicious flows. This proves that the agent has successfully learned to balance accuracy and survival mode.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{Visualisation/5_Pressure_Aggression_Heatmap.png}
+    \caption{Policy Aggression Heatmap.}
+\end{figure}
+
+In the end, the agent managed to get a mitigation rate of 85\% with a 33\% FPR, meaning the agent is quite good at blocking malicious traffic but also struggles with letting legitimate users through. That being said, it still performed much better than a deterministic algorithm I set it up against, which wasn't able to block much of any kind of packets on the dataset.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{Visualisation/1_Dual_Confusion_Matrix.png}
+    \caption{Confusion Matrix.}
+\end{figure}
+
+\section{Next Steps}
+The numbers shown by the work so far prove promise to the approach taken. Of course, it is obvious that the agent can do better where it comes to the number percentage of legitimate users being blocked, which will be the first thing to look into for the future of this project. More than that, I am going to experiment with multiple datasets and evolve the agent's environment so it would do even better in real world scenarios. Multiple ideas I have come across and am going to try implementing include: adding a danger score to the feature vector with Variational Autoencoders, having the last level to the dial be an upstream block, using an algorithm (ML or deterministic) to dynamically change the IP Table Rules.
+
+\vspace{2cm}
+\noindent\begin{tabular}{@{}p{0.5\linewidth}p{0.5\linewidth}@{}}
+\textbf{Coordinating Professor} & \textbf{Student Researcher} \\
+\vspace{1cm} & \vspace{1cm} \\
+\hrulefill & \hrulefill \\
+Prof. Dr. Paul Irofti & Dimitrie Octavian Radu \\
+\end{tabular}
+
+\end{document}
