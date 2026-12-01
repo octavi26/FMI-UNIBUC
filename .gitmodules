@@ -1,0 +1,22 @@
+[submodule "Anul2/Sem1/ASP_NET/gogogo"]
+	path = Anul2/Sem1/ASP_NET/gogogo
+	url = https://github.com/cristiarazvan/gogogo.git
+[submodule "Anul2/Sem1/ProbStat/PremierLeague-Simulator"]
+	path = Anul2/Sem1/ProbStat/PremierLeague-Simulator
+	url = https://github.com/cristiarazvan/PremierLeague-Simulator.git
+[submodule "Anul2/Sem1/SO_NEW/telemetry-comm"]
+	path = Anul2/Sem1/SO_NEW/telemetry-comm
+	url = https://github.com/petru-robu/telemetry-comm.git
+[submodule "Anul2/Sem2/computer-networks"]
+	path = Anul2/Sem2/computer-networks
+	url = https://github.com/senisioi/computer-networks.git
+	branch = 2026
+[submodule "Anul2/Sem2/Java/Proiect/Proiect_PAOJv2"]
+	path = Anul2/Sem2/Java/Proiect/Proiect_PAOJv2
+	url = https://github.com/octavi26/Proiect_PAOJ.git
+[submodule "Anul2/Sem2/MDS"]
+	path = Anul2/Sem2/MDS
+	url = https://github.com/octavi26/MDS.git
+[submodule "Anul3/Sem1/IS/proiect"]
+	path = Anul3/Sem1/IS/proiect
+	url = https://github.com/inginerie-software-26-27/is2627-proiect-group-46.git

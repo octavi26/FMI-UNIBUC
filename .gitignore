@@ -1,0 +1,78 @@
+# Virtual environments & Python caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+catboost_info/
+
+# IDEs & OS artifacts
+.idea/
+.vs/
+*.iml
+.DS_Store
+Thumbs.db
+desktop.ini
+__MACOSX/
+._*
+
+# Build artifacts & compiled binaries
+cmake-build-debug/
+cmake-build-release/
+bin/
+obj/
+out/
+*.exe
+*.dll
+*.pdb
+*.obj
+*.o
+*.a
+*.so
+*.dylib
+*.class
+
+# Secrets & local environment configs
+.env
+.env.*
+**/google-ai-config.json
+
+# Oracle Database 21c XE installer & datafiles (SGBD local installation)
+Anul2/Sem1/SGBD/DataBase/
+
+# Duplicate / broken local copies & archives replaced by submodules
+Anul2/Sem1/ASP_NET/gogogo.zip
+Anul2/Sem1/ASP_NET/gogogo2/
+Anul2/Sem1/ASP_NET/ExercitiuLaborator12.zip
+Anul2/Sem1/SO/
+
+# Stray browser download artifacts in ML/Lab5
+Anul2/Sem2/ML/Lab5/scoped_dir*/
+Anul2/Sem2/ML/Lab5/*.jpeg
+Anul2/Sem2/ML/Lab5/*.png
+Anul2/Sem2/ML/Lab5/cn-curs-*.pdf
+Anul2/Sem2/ML/Lab5/curs-flp-*.pdf
+Anul2/Sem2/ML/Lab5/sem-flp-*.pdf
+Anul2/Sem2/ML/Lab5/27c2aae8-*.pdf
+Anul2/Sem2/ML/Lab5/566db494-*.pdf
+Anul2/Sem2/ML/Lab5/Subiect_v1.pdf
+
+# Heavy datasets & model checkpoints (>100MB or multi-GB image pools)
+Anul2/Sem2/ML/Project/processed_train.json
+Anul2/Sem2/ML/Kaggle/data/
+Anul2/Sem2/ML/KaggleCompetition/data/
+Anul2/Sem2/ML/Project/data/
+Anul2/Sem2/ML/Project2/data/
+Anul2/Sem2/ML/Project3/data/
+Anul2/Sem2/ML/Lab2/data/
+Anul2/Sem2/ML/Lab3/data/
+Anul2/Sem2/ML/Lab7/data/
+Anul3/Sem1/CAVA/Tema 1/data/
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+*.onnx
+*.h5
