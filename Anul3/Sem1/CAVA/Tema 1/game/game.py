@@ -1,3 +1,14 @@
+import os
+import sys
+
+CUR_DIR = os.path.dirname(os.path.abspath(__file__))
+BASE_DIR = os.path.dirname(CUR_DIR)
+BOARD_DIR = os.path.join(BASE_DIR, "board")
+
+for p in (BASE_DIR, BOARD_DIR, CUR_DIR):
+    if p not in sys.path:
+        sys.path.insert(0, p)
+
 COLOR_TO_POSITION = {
     "R": 0,
     "G": 1,
@@ -31,17 +42,6 @@ def step(grid, score, changes):
 
 
 if __name__ == "__main__":
-    import os
-    import sys
-
-    CUR_DIR = os.path.dirname(os.path.abspath(__file__))
-    BASE_DIR = os.path.dirname(CUR_DIR)
-    BOARD_DIR = os.path.join(BASE_DIR, "board")
-
-    for p in (BASE_DIR, BOARD_DIR, CUR_DIR):
-        if p not in sys.path:
-            sys.path.insert(0, p)
-
     from board.board_graph import load_board
 
     grid = load_board()
@@ -51,6 +51,5 @@ if __name__ == "__main__":
         {"color": "R", "cell": 14},
     )
     grid, score = step(grid, score, changes)
-    print("Isolated test step():")
-    print("Changes:", changes)
+    print("Changes:", grid[6])
     print("Updated score:", score)

@@ -108,16 +108,17 @@ def process_game(game_id, board_files, board_dir, output_dir, scor_db, empty_boa
     grid = load_board()
     score_p1 = [0, 0, 0, 0, 0, 0]
     score_p2 = [0, 0, 0, 0, 0, 0]
-    prev_board_path = empty_board_path
+    prev_img = cv2.imread(empty_board_path)
 
     used_scoreboards = set()
     table_mappings = []
 
     for idx, board_filename in enumerate(board_files, start=1):
         curr_board_path = os.path.join(board_dir, board_filename)
+        curr_img = cv2.imread(curr_board_path)
 
         # 1. Detect domino changes against previous board image
-        changes = get_board_diff(prev_board_path, curr_board_path)
+        changes = get_board_diff(prev_img, curr_img)
 
         # 2. Calculate score points for this move
         move_pts = calculate_move_points(grid, changes)
@@ -157,7 +158,7 @@ def process_game(game_id, board_files, board_dir, output_dir, scor_db, empty_boa
         used_scoreboards.add(matched_score_img)
         table_mappings.append((board_filename, matched_score_img))
 
-        prev_board_path = curr_board_path
+        prev_img = curr_img
 
         print(f"[{board_filename}] Domino: {c1['cell']} {c1['color']}, {c2['cell']} {c2['color']} | "
               f"Move: '{score_line}' | P{player} Total: {current_player_score} | Scoreboard: {matched_score_img}")

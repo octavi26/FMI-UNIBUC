@@ -1,5 +1,6 @@
 import os
 import sys
+import cv2
 
 CUR_DIR = os.path.dirname(os.path.abspath(__file__))
 BASE_DIR = os.path.dirname(CUR_DIR)
@@ -56,10 +57,10 @@ def run_game(game_id, folder_path, empty_board_path=None, verbose=True):
     grid = load_board()
     score_p1 = [0, 0, 0, 0, 0, 0]
     score_p2 = [0, 0, 0, 0, 0, 0]
-    prev_img = empty_board_path
+    prev_img = cv2.imread(empty_board_path)
 
     for idx, img_name in enumerate(image_files, start=1):
-        curr_img = os.path.join(folder_path, img_name)
+        curr_img = cv2.imread(os.path.join(folder_path, img_name))
         changes = get_board_diff(prev_img, curr_img)
 
         # Alternating turns: Player 1 on odd moves, Player 2 on even moves
