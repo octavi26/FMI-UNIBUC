@@ -17,7 +17,7 @@ When you run `python main.py`:
    - Counts consecutive matching colors to compute points.
    - Alternates players: **Odd moves (1, 3, 5...) = Player 1**, **Even moves (2, 4, 6...) = Player 2**.
 3. **Match the Scoreboard (`main.py` + `score/detector.py`)**:
-   - Opens all 200 scoreboard pictures in `table-scor/` upfront in parallel (to finish in 10 seconds instead of 2 minutes) and saves their scores in a dictionary.
+   - Opens all 200 scoreboard pictures in `table-scor/` upfront and saves their scores in a dictionary.
    - For each move, matches the active player's score `[R, G, O, B, Y, P]` to the scoreboard image with those exact numbers.
 4. **Saves Output**:
    - `<game>_<move:02d>.txt` (domino positions, colors, points gained).

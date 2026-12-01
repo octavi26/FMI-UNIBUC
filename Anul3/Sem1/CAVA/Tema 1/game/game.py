@@ -1,14 +1,10 @@
-COLOR_TO_POSITION = {
-    "R": 0,
-    "G": 1,
-    "O": 2,
-    "B": 3,
-    "Y": 4,
-    "P": 5,
-}
+COLOR_ORDER = ["R", "G", "O", "B", "Y", "P"]
+COLOR_TO_POSITION = {c: i for i, c in enumerate(COLOR_ORDER)}
 
 
-def Step(grid, score, changes):
+def CalculateMovePoints(grid, changes):
+    movePts = {c: 0 for c in COLOR_ORDER}
+
     for change in changes:
         color = change["color"]
         cell = change["cell"]
@@ -20,12 +16,18 @@ def Step(grid, score, changes):
                 pts += 1
                 nextCell = grid[nextCell]["neighbours"][dir]
 
+        movePts[color] += pts
+
+    return movePts
+
+
+def Step(grid, score, changes):
+    movePts = CalculateMovePoints(grid, changes)
+    for color, pts in movePts.items():
         score[COLOR_TO_POSITION[color]] += pts
 
     for change in changes:
-        color = change["color"]
-        cell = change["cell"]
-        grid[cell]["color"] = color
+        grid[change["cell"]]["color"] = change["color"]
 
     return (grid, score)
 

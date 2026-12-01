@@ -24,8 +24,8 @@ def ClassifyColor(patchImg):
     hsv = cv2.cvtColor(patchImg, cv2.COLOR_BGR2HSV)
     mask = hsv[:, :, 1] > 40
     h = np.median(hsv[:, :, 0][mask]) if np.any(mask) else np.median(hsv[:, :, 0])
-    plt.imshow(cv2.cvtColor(patchImg * mask[:, :, None], cv2.COLOR_BGR2RGB))
-    plt.show()
+    # plt.imshow(patchImg)
+    # plt.show()
 
     if 9 <= h < 25:
         return 'O'
