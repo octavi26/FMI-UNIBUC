@@ -13,19 +13,19 @@ for p in (BASE_DIR, BOARD_DIR, CUR_DIR):
         sys.path.insert(0, p)
 
 from alignment import extrage_careu
-from board.board_graph import load_board
-from board.config import load_coords
+from board.board_graph import LoadBoard
+from board.config import LoadCoords
 
-HEX_COORDS = load_coords()
-BOARD_GRAPH = load_board()
+HEX_COORDS = LoadCoords()
+BOARD_GRAPH = LoadBoard()
 
 
-def classify_color(patch):
-    hsv = cv2.cvtColor(patch, cv2.COLOR_BGR2HSV)
+def ClassifyColor(patchImg):
+    hsv = cv2.cvtColor(patchImg, cv2.COLOR_BGR2HSV)
     mask = hsv[:, :, 1] > 40
     h = np.median(hsv[:, :, 0][mask]) if np.any(mask) else np.median(hsv[:, :, 0])
-    # plt.imshow(patch)
-    # plt.show()
+    plt.imshow(cv2.cvtColor(patchImg * mask[:, :, None], cv2.COLOR_BGR2RGB))
+    plt.show()
 
     if 9 <= h < 25:
         return 'O'
@@ -39,46 +39,46 @@ def classify_color(patch):
         return 'P'
     return 'R'
 
-def patch(x, y, img, radius):
+
+def Patch(x, y, img, radius):
     ix, iy = round(x), round(y)
     return img[iy - radius:iy + radius + 1, ix - radius:ix + radius + 1]
 
-def get_board_diff(prev_img, curr_img, radius=16):
-    w_prev = extrage_careu(prev_img, 1000, 1000)
-    w_curr = extrage_careu(curr_img, 1000, 1000)
 
-    diff = cv2.absdiff(w_curr, w_prev)
-    # plt.imshow(diff)
-    # plt.show()
+def GetBoardDiff(prevImg, currImg, radius=16):
+    wPrev = extrage_careu(prevImg, 1000, 1000)
+    wCurr = extrage_careu(currImg, 1000, 1000)
+
+    diff = cv2.absdiff(wCurr, wPrev)
     diff = np.max(diff, axis=2)
 
     scores = {}
     for k, (x, y) in HEX_COORDS.items():
         if isinstance(k, int):
-            scores[k] = float(np.mean(patch(x, y, diff, radius)))
+            scores[k] = float(np.mean(Patch(x, y, diff, radius)))
 
-    sorted_cells = sorted(scores.items(), key=lambda item: item[1], reverse=True)
-    best_c1 = sorted_cells[0][0]
+    sortedCells = sorted(scores.items(), key=lambda item: item[1], reverse=True)
+    bestC1 = sortedCells[0][0]
 
-    neighbours = [n for n in BOARD_GRAPH[best_c1]['neighbours'] if isinstance(n, int)]
-    best_c2 = max(neighbours, key=lambda n: scores[n])
+    neighbours = [n for n in BOARD_GRAPH[bestC1]['neighbours'] if isinstance(n, int)]
+    bestC2 = max(neighbours, key=lambda n: scores[n])
 
-    c_first, c_second = sorted([best_c1, best_c2])
+    cFirst, cSecond = sorted([bestC1, bestC2])
 
     result = []
-    for c in (c_first, c_second):
+    for c in (cFirst, cSecond):
         x, y = HEX_COORDS[c]
-        col = classify_color(patch(x, y, w_curr, radius))
+        col = ClassifyColor(Patch(x, y, wCurr, radius))
         result.append({"color": col, "cell": c})
 
     return tuple(result)
 
 
 if __name__ == '__main__':
-    p_path = os.path.join(BASE_DIR, "data", "imagini_auxiliare", "tabla_joc_1.jpg")
-    c_path = os.path.join(BASE_DIR, "data", "antrenare", "table-joc", "1_01.jpg")
+    pPath = os.path.join(BASE_DIR, "data", "imagini_auxiliare", "tabla_joc_1.jpg")
+    cPath = os.path.join(BASE_DIR, "data", "antrenare", "table-joc", "1_01.jpg")
 
-    p_img = cv2.imread(p_path)
-    c_img = cv2.imread(c_path)
-    diff = get_board_diff(p_img, c_img)
-    print(f"Isolated test get_board_diff:\n{p_path} -> {c_path}\nResult: {diff}")
+    pImg = cv2.imread(pPath)
+    cImg = cv2.imread(cPath)
+    diff = GetBoardDiff(pImg, cImg)
+    print(f"Isolated test GetBoardDiff:\n{pPath} -> {cPath}\nResult: {diff}")

@@ -9,22 +9,22 @@ for p in (BASE_DIR, CUR_DIR):
 
 import cv2
 from alignment import extrage_careu
-from score.detector import extract_scores
-from score.utils_viz import show_scoreboard
+from score.detector import ExtractScores
+from score.utils_viz import ShowScoreboard
 
 if __name__ == '__main__':
     if len(sys.argv) > 1:
-        img_path = sys.argv[1]
+        imgPath = sys.argv[1]
     else:
-        img_path = os.path.join(BASE_DIR, "data", "antrenare", "table-scor", "0182.jpg")
+        imgPath = os.path.join(BASE_DIR, "data", "antrenare", "table-scor", "0182.jpg")
 
-    img = cv2.imread(img_path)
+    img = cv2.imread(imgPath)
     if img is None:
-        print(f"Error: Could not load image at '{img_path}'")
+        print(f"Error: Could not load image at '{imgPath}'")
         sys.exit(1)
 
     warped = extrage_careu(img, 500, 1200)
-    scores, peaks = extract_scores(warped)
+    scores, peaks = ExtractScores(warped)
 
-    show_scoreboard(warped, scores, peaks, title=img_path)
+    ShowScoreboard(warped, scores, peaks, title=imgPath)
     print(scores)

@@ -7,8 +7,8 @@ COLOR_NAMES = ["R", "G", "O", "B", "Y", "P"]
 COLS_X = [75, 146, 218, 289, 360, 431]
 
 
-def show_scoreboard(warped_img, scores, peaks, title="Scoreboard"):
-    rgb = cv2.cvtColor(warped_img, cv2.COLOR_BGR2RGB)
+def ShowScoreboard(warpedImg, scores, peaks, title="Scoreboard"):
+    rgb = cv2.cvtColor(warpedImg, cv2.COLOR_BGR2RGB)
     fig, ax = plt.subplots(figsize=(6, 12))
     ax.imshow(rgb)
 
@@ -24,10 +24,10 @@ def show_scoreboard(warped_img, scores, peaks, title="Scoreboard"):
         ax.plot(cx, py, marker="+", markersize=8, color=col)
 
         # Label badge above or below peg
-        offset_y = -22 if py > 120 else 22
+        offsetY = -22 if py > 120 else 22
         va = "bottom" if py > 120 else "top"
         ax.text(
-            cx, py + offset_y, f"{COLOR_NAMES[ci]}:{sc}",
+            cx, py + offsetY, f"{COLOR_NAMES[ci]}:{sc}",
             color="white", fontsize=8, fontweight="bold", ha="center", va=va,
             bbox=dict(boxstyle="round,pad=0.2", facecolor=col, edgecolor="black", alpha=0.9),
         )

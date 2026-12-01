@@ -12,17 +12,17 @@ for p in (BASE_DIR, CUR_DIR):
 DEFAULT_JSON = os.path.join(CUR_DIR, "board_cells.json")
 
 
-def load_board(json_path=None):
-    if json_path is None:
-        json_path = DEFAULT_JSON
+def LoadBoard(jsonPath=None):
+    if jsonPath is None:
+        jsonPath = DEFAULT_JSON
 
-    with open(json_path, "r") as f:
-        raw_board = json.load(f)
+    with open(jsonPath, "r") as f:
+        rawBoard = json.load(f)
 
     board = {}
-    for key, data in raw_board.items():
-        cell_id = int(key) if key.isdigit() else key
-        board[cell_id] = {
+    for key, data in rawBoard.items():
+        cellId = int(key) if key.isdigit() else key
+        board[cellId] = {
             "neighbours": list(data["neighbours"]),
             "color": data["color"],
         }
@@ -31,7 +31,7 @@ def load_board(json_path=None):
 
 
 if __name__ == "__main__":
-    grid = load_board()
+    grid = LoadBoard()
     print(f"Loaded board graph successfully: {len(grid)} keys.")
     print("Sample cell 6:", grid[6])
     print("Corner R:", grid["R"])

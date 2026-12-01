@@ -11,22 +11,22 @@ for path in (BASE_DIR, BOARD_DIR, CUR_DIR):
         sys.path.insert(0, path)
 
 try:
-    from game.game import step
+    from game.game import Step
 except (ModuleNotFoundError, ImportError):
-    from game import step
+    from game import Step
 
 try:
-    from board.board_graph import load_board
+    from board.board_graph import LoadBoard
 except (ModuleNotFoundError, ImportError):
-    from board_graph import load_board
+    from board_graph import LoadBoard
 
 try:
-    from game.board_diff import get_board_diff
+    from game.board_diff import GetBoardDiff
 except (ModuleNotFoundError, ImportError):
-    from board_diff import get_board_diff
+    from board_diff import GetBoardDiff
 
 
-def get_move_number(filepath):
+def GetMoveNumber(filepath):
     base = os.path.basename(filepath)
     name, _ = os.path.splitext(base)
     parts = name.split('_')
@@ -35,51 +35,51 @@ def get_move_number(filepath):
     return 0
 
 
-def run_game(game_id, folder_path, empty_board_path=None, verbose=True):
+def RunGame(gameId, folderPath, emptyBoardPath=None, verbose=True):
     """
     Runs all moves for a single game and outputs the score after each image.
     """
-    if empty_board_path is None:
-        empty_board_path = os.path.join(BASE_DIR, "data", "imagini_auxiliare", "tabla_joc_1.jpg")
+    if emptyBoardPath is None:
+        emptyBoardPath = os.path.join(BASE_DIR, "data", "imagini_auxiliare", "tabla_joc_1.jpg")
 
-    all_files = os.listdir(folder_path)
-    image_files = [
-        f for f in all_files
-        if f.startswith(f"{game_id}_") and f.lower().endswith(('.jpg', '.jpeg', '.png'))
+    allFiles = os.listdir(folderPath)
+    imageFiles = [
+        f for f in allFiles
+        if f.startswith(f"{gameId}_") and f.lower().endswith(('.jpg', '.jpeg', '.png'))
     ]
-    image_files.sort(key=get_move_number)
+    imageFiles.sort(key=GetMoveNumber)
 
-    if not image_files:
+    if not imageFiles:
         if verbose:
-            print(f"No images found for Game {game_id} in '{folder_path}'")
+            print(f"No images found for Game {gameId} in '{folderPath}'")
         return None
 
-    grid = load_board()
-    score_p1 = [0, 0, 0, 0, 0, 0]
-    score_p2 = [0, 0, 0, 0, 0, 0]
-    prev_img = cv2.imread(empty_board_path)
+    grid = LoadBoard()
+    scoreP1 = [0, 0, 0, 0, 0, 0]
+    scoreP2 = [0, 0, 0, 0, 0, 0]
+    prevImg = cv2.imread(emptyBoardPath)
 
-    for idx, img_name in enumerate(image_files, start=1):
-        curr_img = cv2.imread(os.path.join(folder_path, img_name))
-        changes = get_board_diff(prev_img, curr_img)
+    for idx, imgName in enumerate(imageFiles, start=1):
+        currImg = cv2.imread(os.path.join(folderPath, imgName))
+        changes = GetBoardDiff(prevImg, currImg)
 
         # Alternating turns: Player 1 on odd moves, Player 2 on even moves
         if idx % 2 == 1:
             player = 1
-            grid, score_p1 = step(grid, score_p1, changes)
-            current_score = score_p1
+            grid, scoreP1 = Step(grid, scoreP1, changes)
+            currentScore = scoreP1
         else:
             player = 2
-            grid, score_p2 = step(grid, score_p2, changes)
-            current_score = score_p2
+            grid, scoreP2 = Step(grid, scoreP2, changes)
+            currentScore = scoreP2
 
         if verbose:
-            print(f"{img_name}: {changes} -> P{player} Score: {current_score}")
-        prev_img = curr_img
+            print(f"{imgName}: {changes} -> P{player} Score: {currentScore}")
+        prevImg = currImg
 
     if verbose:
-        print(f"\nFinal Scores Game {game_id}: P1 = {score_p1}, P2 = {score_p2}")
-    return score_p1, score_p2
+        print(f"\nFinal Scores Game {gameId}: P1 = {scoreP1}, P2 = {scoreP2}")
+    return scoreP1, scoreP2
 
 
 if __name__ == '__main__':
@@ -89,30 +89,30 @@ if __name__ == '__main__':
         folder = os.path.join(BASE_DIR, "data", "antrenare", "table-joc")
 
     if not os.path.exists(folder):
-        alt_folder = os.path.join(BASE_DIR, folder)
-        if os.path.exists(alt_folder):
-            folder = alt_folder
+        altFolder = os.path.join(BASE_DIR, folder)
+        if os.path.exists(altFolder):
+            folder = altFolder
         else:
             print(f"Folder not found: {folder}")
             sys.exit(1)
 
-    game_ids = set()
+    gameIds = set()
     for f in os.listdir(folder):
         if f.lower().endswith(('.jpg', '.jpeg', '.png')) and '_' in f:
             prefix = f.split('_')[0]
             if prefix.isdigit():
-                game_ids.add(int(prefix))
+                gameIds.add(int(prefix))
 
-    games = sorted(list(game_ids))
+    games = sorted(list(gameIds))
     if not games:
         print(f"No game images (e.g. 1_01.jpg) found in '{folder}'")
         sys.exit(1)
 
     print(f"Found {len(games)} games in '{folder}': {games}")
 
-    for i, game_id in enumerate(games):
-        print(f"\n================ GAME {game_id} ================")
-        run_game(game_id, folder)
+    for i, gameId in enumerate(games):
+        print(f"\n================ GAME {gameId} ================")
+        RunGame(gameId, folder)
 
         if i < len(games) - 1:
             input("\nPress Enter to continue to next game...")

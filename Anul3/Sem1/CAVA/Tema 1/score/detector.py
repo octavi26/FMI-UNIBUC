@@ -13,12 +13,12 @@ for p in (BASE_DIR, CUR_DIR):
 # 6 columns in canonical order: R, G, O, B, Y, P
 COLS_X = [75, 146, 218, 289, 360, 431]
 TARGET_HUES = [0, 68, 15, 110, 28, 140]
-BASELINES = [1095, 1095, 1092, 1095, 1096, 1095]
+BASELINE = 1095
 STEP = 57.5
 
 
-def extract_scores(warped_img):
-    hsv = cv2.cvtColor(warped_img, cv2.COLOR_BGR2HSV)
+def ExtractScores(warpedImg):
+    hsv = cv2.cvtColor(warpedImg, cv2.COLOR_BGR2HSV)
     H = hsv[:, :, 0].astype(float)
     S = hsv[:, :, 1].astype(float)
 
@@ -28,25 +28,25 @@ def extract_scores(warped_img):
         cx = COLS_X[ci]
         th = TARGET_HUES[ci]
 
-        best_score = 0
-        best_val = -1
-        best_y = int(BASELINES[ci])
+        bestScore = 0
+        bestVal = -1
+        bestY = BASELINE
 
         # Check each of the 19 score slots (0..18) in the column
         for s in range(19):
-            y = int(round(BASELINES[ci] - s * STEP))
-            h_patch = H[y - 15:y + 16, cx - 6:cx + 7]
-            s_patch = S[y - 15:y + 16, cx - 6:cx + 7]
+            y = round(BASELINE - s * STEP)
+            hPatch = H[y - 15:y + 16, cx - 6:cx + 7]
+            sPatch = S[y - 15:y + 16, cx - 6:cx + 7]
 
-            diff_h = np.minimum(np.abs(h_patch - th), 180.0 - np.abs(h_patch - th))
-            val = float(np.mean(s_patch * (diff_h < 25)))
-            if val > best_val:
-                best_val = val
-                best_score = s
-                best_y = y
+            diffH = np.minimum(np.abs(hPatch - th), 180.0 - np.abs(hPatch - th))
+            val = float(np.mean(sPatch * (diffH < 25)))
+            if val > bestVal:
+                bestVal = val
+                bestScore = s
+                bestY = y
 
-        scores.append(best_score)
-        peaks.append(best_y)
+        scores.append(bestScore)
+        peaks.append(bestY)
 
     return scores, peaks
 
@@ -54,16 +54,16 @@ def extract_scores(warped_img):
 if __name__ == '__main__':
     from alignment import extrage_careu
 
-    test_path = os.path.join(BASE_DIR, "data", "antrenare", "table-scor", "0182.jpg")
+    testPath = os.path.join(BASE_DIR, "data", "antrenare", "table-scor", "0182.jpg")
     if len(sys.argv) > 1:
-        test_path = sys.argv[1]
+        testPath = sys.argv[1]
 
-    img = cv2.imread(test_path)
+    img = cv2.imread(testPath)
     if img is not None:
         warped = extrage_careu(img, 500, 1200)
-        scores, peaks = extract_scores(warped)
-        print(f"Isolated test extract_scores for {test_path}:")
+        scores, peaks = ExtractScores(warped)
+        print(f"Isolated test ExtractScores for {testPath}:")
         print("Scores:", scores)
         print("Peaks:", peaks)
     else:
-        print(f"Error loading {test_path}")
+        print(f"Error loading {testPath}")

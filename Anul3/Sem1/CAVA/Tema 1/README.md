@@ -92,7 +92,7 @@ python game/board_diff.py data/antrenare/table-joc/1_01.jpg data/antrenare/table
 ```bash
 python precalculations.py
 ```
-*(Runs `save_coords()` to generate `board/hex_coordinates.json` and verifies the board graph)*.
+*(Runs `SaveCoords()` to generate `board/hex_coordinates.json` and verifies the board graph)*.
 
 ---
 
