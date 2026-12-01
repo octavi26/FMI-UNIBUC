@@ -1,7 +1,6 @@
 import os
 import sys
 
-# Ensure root and board folders are in sys.path
 CUR_DIR = os.path.dirname(os.path.abspath(__file__))
 BASE_DIR = os.path.dirname(CUR_DIR)
 for p in (BASE_DIR, CUR_DIR):
@@ -20,4 +19,4 @@ if __name__ == '__main__':
     img = cv2.imread(img_path)
     warped = extrage_careu(img, 1000, 1000)
     coords = get_hex_grid()
-    show_board_grid(warped, _, title=img_path)
+    show_board_grid(warped, coords, title=img_path)
