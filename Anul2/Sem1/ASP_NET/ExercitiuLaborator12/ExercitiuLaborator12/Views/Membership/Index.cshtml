@@ -1,0 +1,44 @@
+﻿@model IEnumerable<ExercitiuLaborator12.Models.Membership>
+
+@{
+    ViewData["Title"] = "Afişare abonamente";
+}
+
+<h2>Afişare abonamente</h2> @if (TempData["Message"] != null)
+                            {
+                                <div class="alert alert-success">@TempData["Message"]</div>
+                            }
+
+<div class="mb-3">
+    <a asp-action="New" class="btn btn-primary">Adăugare abonament</a>
+</div>
+
+<table class="table table-bordered table-striped">
+    <thead>
+    <tr>
+        <th>Titlu</th> <th>Valoare</th>
+        <th>Data Emitere</th>
+        <th>Sala de Sport</th> <th>Acțiuni</th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.Titlu</td>
+            <td>@item.Valoare</td>
+            <td>@item.DataEmitere.ToString("dd/MM/yyyy HH:mm")</td>
+            <td>
+                @item.Gym?.Nume 
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning btn-sm">Edit</a>
+                    
+                <form asp-action="Delete" asp-route-id="@item.Id" method="post" style="display:inline;">
+                    <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Sigur doriți să ștergeți?');">Delete</button>
+                </form>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
