@@ -1,0 +1,89 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1.8cm]{geometry}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{subcaption}
+\usepackage{amsmath}
+
+\title{CAVA - Tema 1}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Prezentare generala si arhitectura}
+Solutia implementata determina automat mutarile, scorul fiecarui jucator si corespondenta cu tabelele de scor exclusiv prin metode clasice de procesare de imagini (OpenCV + NumPy), fara modele de invatare automata. Fluxul de executie este impartit in patru pachete simple:
+\begin{itemize}
+    \item \texttt{alignment/} -- functia unica \texttt{extrage\_careu(image, width, height)} (preluata din Laborator 6), folosita pentru decuparea si indreptarea perspectivei atat pentru tabla de joc ($1000\times 1000$), cat si pentru tabla de scor ($500\times 1200$).
+    \item \texttt{board/} -- calibrarea geometrica a grilei hexagonale (\texttt{config.py}, \texttt{hex\_coordinates.json}) si graful de vecinatati pe 6 directii (\texttt{board\_cells.json}, \texttt{board\_graph.py}).
+    \item \texttt{game/} -- detectia piesei nou plasate prin diferenta de imagini si clasificare HSV (\texttt{board\_diff.py}), respectiv simularea regulilor de punctare (\texttt{game.py}).
+    \item \texttt{score/} -- extragerea scorului cumulat de pe tabela de scor prin verificarea celor 19 pozitii ale fiecarei coloane (\texttt{detector.py}).
+\end{itemize}
+
+\section{Normalizarea perspectivei si reprezentarea tablei}
+Deoarece fotografiile sunt facute dintr-o pozitie aproximativ fixa deasupra mesei, este suficienta o singura functie de extragere a careului, \texttt{extrage\_careu}, adaptata minim din Laborator 6 pentru a pastra canalele BGR si dimensiunea tinta:
+\begin{enumerate}
+    \item Imaginea este convertita la grayscale si redimensionata la $0.25\times$, apoi filtrata cu GaussianBlur ($7\times 7$) si detectorul de muchii Canny ($40, 120$), urmat de o inchidere morfologica ($7\times 7$, 2 iteratii) pentru a uni conturul exterior.
+    \item Dintre contururile exterioare cu mai mult de 3 puncte, se selecteaza cel cu aria maxima determinata de cele 4 colturi extreme ($x+y$ minim/maxim pentru colturile stanga-sus/dreapta-jos si $y-x$ minim/maxim pentru dreapta-sus/stanga-jos).
+    \item Cu \texttt{cv2.getPerspectiveTransform} si \texttt{cv2.warpPerspective}, careul este mapat la dimensiunea canonica ($1000\times 1000$ pentru tabla de joc, $500\times 1200$ pentru tabla de scor).
+\end{enumerate}
+
+Pe tabla normalizata de $1000\times 1000$ pixeli, cele 11 randuri hexagonale (\texttt{[6,7,8,9,10,11,10,9,8,7,6]}) sunt generate matematic in \texttt{GetHexGrid()} folosind centrul $(503.2, 496.6)$ si pasii $\Delta x = 53.2$, $\Delta y = 46.1$ (cu o corectie usoara spre dreapta de $0.35$ px/coloana), rezultand 85 de pozitii jucabile ($1\dots 85$) si 6 colturi imprimate (\texttt{R, G, P, B, Y, O}). Topologia tablei este stocata in \texttt{board\_cells.json}, unde fiecare celula retine lista celor 6 vecini in sens orar (\texttt{[V, NV, NE, E, SE, SV]}).
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{docs_images/board_grid.png}
+        \caption{Tabla aliniata ($1000\times 1000$) cu cele 85 de celule si 6 colturi.}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{docs_images/board_diff_map.png}
+        \caption{Diferenta maxima pe canalele BGR intre mutari consecutive.}
+    \end{subfigure}
+    \caption{Extragerea careului, caroiajul hexagonal si evidentierea piesei noi la mutarea \texttt{1\_01}.}
+\end{figure}
+
+\section{Detectia piesei plasate si clasificarea culorilor}
+Pentru fiecare mutare, functia \texttt{GetBoardDiff(prevImg, currImg)} din \texttt{game/board\_diff.py} aliniaza tabla anterioara si tabla curenta la $1000\times 1000$, apoi calculeaza diferenta maxima pe cele 3 canale BGR:
+\begin{verbatim}
+diff = np.max(cv2.absdiff(wCurr, wPrev), axis=2)
+\end{verbatim}
+Utilizarea maximului pe canalele \texttt{B, G, R} (in locul conversiei grayscale) este esentiala pentru piesele galbene plasate pe hexagoane albe: acestea isi pastreaza componentele \texttt{R} si \texttt{G} ridicate, diferenta majora aparand aproape exclusiv pe canalul albastru (\texttt{B}).
+
+Pentru fiecare dintre cele 85 de celule jucabile, se calculeaza media valorilor din \texttt{diff} intr-o fereastra patrata de raza $16$ pixeli ($33\times 33$) in jurul centrului celulei. Celula cu scorul mediu maxim este primul segment (\texttt{bestC1}), iar al doilea segment (\texttt{bestC2}) este vecinul sau adiacent cu diferenta maxima din graful tablei, garantand constrangerea geometrica a piesei de domino.
+
+Culoarea fiecarui segment este clasificata in \texttt{ClassifyColor()} pe baza medianei canalului Hue (\texttt{H} $\in [0, 179]$ in OpenCV HSV) doar peste pixelii cu saturatie $S > 40$, eliminand reflexiile albe si bordurile gri ale hexagonului (vezi Figura~\ref{fig:mask}). Intervalele continue utilizate sunt: \texttt{O}: $[9,25)$, \texttt{Y}: $[25,43)$, \texttt{G}: $[43,80)$, \texttt{B}: $[80,126)$, \texttt{P}: $[126,161)$, iar restul ($<9$ sau $\ge 161$) reprezinta \texttt{R}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.58\textwidth]{docs_images/color_mask_patch.png}
+    \caption{Efectul mastii $S > 40$ pe fereastra $33\times 33$ a celulei \texttt{6} (elimina reflexia alba din centru).}
+    \label{fig:mask}
+\end{figure}
+
+\section{Calculul scorului si potrivirea tabelelor de scor}
+Logica jocului este implementata in \texttt{game/game.py} (\texttt{CalculateMovePoints} si \texttt{Step}):
+\begin{itemize}
+    \item Jucatorii alterneaza la fiecare mutare (mutarile impare apartin Jucatorului 1, cele pare Jucatorului 2), mentinandu-se cate un vector de scor cumulat $[R, G, O, B, Y, P]$ pentru fiecare jucator.
+    \item Pentru fiecare dintre cele 2 segmente noi, se porneste pe toate cele 6 directii ale grafului inainte de a marca celulele curente pe tabla (astfel incat cele doua segmente ale aceleiasi piese sa nu se puncteze reciproc), numarand celulele consecutive de aceeasi culoare.
+\end{itemize}
+
+Pentru tabelele de scor (\texttt{score/detector.py}), imaginea este redimensionata la $500\times 1200$ cu acelasi \texttt{extrage\_careu}. Cele 6 coloane se afla la coordonatele fixe $x \in [75, 146, 218, 289, 360, 431]$, cu linii de baza la $y = 1095$ si pas vertical constant $\text{STEP} = 57.5$ pixeli pentru scorurile $s \in \{0, \dots, 18\}$. In fiecare slot $s$, functia \texttt{ExtractScores()} masoara media saturatiei ponderata cu masca de nuanta (\texttt{np.mean(sPatch * (diffH < 25))}) pe o fereastra $31\times 13$ si alege pozitia cu valoarea maxima.
+
+In final, \texttt{main.py} scaneaza cele 200 de imagini candidate din \texttt{table-scor/} si asociaza fiecarei mutari tabela de scor nefolosita anterior al carei vector extras coincide cu scorul cumulat al jucatorului activ (sau are distanta $L_1$ minima ca fallback).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.33\textwidth]{docs_images/scoreboard_detection.png}
+    \caption{Detectia marcajelor pe tabela de scor normalizata ($500\times 1200$) pentru \texttt{0182.jpg}: \texttt{[1, 0, 0, 0, 0, 0]}.}
+\end{figure}
+
+\section{Rezultate si mentiune privind utilizarea AI}
+Pe setul complet de antrenare (5 jocuri $\times$ 20 mutari = 100 de imagini), solutia obtine punctajul maxim de \textbf{8.00 / 8.00 puncte (100.00\%)}, identificand corect toate pozitiile ($100/100$), culorile ($100/100$), scorurile mutarilor ($100/100$) si tabelele de scor asociate ($100/100$).
+
+\textbf{Mentiune AI:} Pentru structurarea pachetelor, generarea initiala a grilei de coordonate, verificarea regulilor de punctare si redactarea documentatiei LaTeX, a fost utilizat un asistent bazat pe inteligenta artificiala (Google Antigravity / Gemini), intregul cod si rezultatele fiind verificate, simplificate si validate integral pe datele problemei.
+
+\end{document}
